@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-08-20T19:55:14.861843+00:00",
+  "git_head_commit_at_freeze": "00583f9bd268b05cca91b7e4dae096a078eebda8",
+  "mode": "RESEARCH / HUMAN CAUSE GT / SHADOW ONLY",
+  "stop_condition_active": "STOP_AFTER_DATASET_BUILD -- h5_human_gt_frozen.csv does not exist; no modeling stage may run (spec section 41)",
+  "rf_threshold": 0.3515625,
+  "reference_image": {
+    "path": "experiments/rfdetr_ckes_dppd_environment_v3/normal_train_fused_reference_15.png",
+    "sha256": "1ccfd3fd7dba306675100dd18ae0355161a086463f1dfd116187c298fe3a5305"
+  },
+  "registration_configuration": {
+    "note": "Reused verbatim from railway_v1/H4 frame-level registration -- registration_valid/response/dx/dy already cached per video frames.csv, never recomputed here."
+  },
+  "candidate_generation_configuration": {
+    "region_union_window_frames": 3,
+    "region_dilation_cells": 1,
+    "region_retire_frames": 15,
+    "source": "railway_v1/lh_config.py CONFIG, H4_CONFIG_FROZEN.json region_track block -- reused verbatim, never retuned"
+  },
+  "router_thresholds": {
+    "tau_reg": 0.1,
+    "tau_illum_high": 0.75,
+    "tau_dynamic_high": 0.75,
+    "n_min_events": 75,
+    "lambda_0": 1.0
+  },
+  "retinex_scales": {
+    "source": "candidate_attention/rfdetr_rtdetr_retinex_encoders.py -- an EXISTING frozen classical deterministic Multi-Scale Retinex implementation, reused verbatim per spec section 8s own instruction (never invented fresh sigma=[5,15,40] values since a frozen config already exists)",
+    "RETINEX_SCALE_FRACTIONS": {
+      "small": 0.01,
+      "medium": 0.05,
+      "large": 0.2
+    },
+    "formula": "sigma_name = fraction * min(height, width); R = mean_k[log(I+eps) - log(blur_k(I)+eps)] per channel",
+    "sha256_of_source_module": "610dfc88e93448b5369b0c847cb84c3f6f42cde6d69f5a0260173985d28c509f"
+  },
+  "energy_definition": {
+    "rho": "x^2 (squared), frozen for V1 per spec section 11, no loss-function comparison in this experiment"
+  },
+  "feature_list_planned_not_yet_computed": [
+    "X_M (magnitude: log(E_Sigma), log(A_C))",
+    "X_E (decomposed energy: E_L,E_R,E_G,E_chrom,eta_L,eta_R,eta_G,eta_C)",
+    "X_O (organization: Q_L,Q_R,Q_G,Q_C,H_L_scale,H_R_scale,Gamma_L,Gamma_R,Z_RET_COV)"
+  ],
+  "matching_tolerances": {
+    "source": "railway_v1/lh_config.py CONFIG energy_match_absolute_tolerance/energy_match_relative_tolerance/area_log_match_tolerance -- reused verbatim"
+  },
+  "gate": "No feature computation (sections 8+) or model fitting (sections 17+) may occur until h5_human_gt_frozen.csv exists and is hashed below. This freeze file covers ONLY Stage A prerequisites (sections 2-7)."
+}

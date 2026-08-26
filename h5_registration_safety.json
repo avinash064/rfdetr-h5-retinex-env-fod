@@ -1,0 +1,4 @@
+{
+  "status": "REGISTRATION_GATE_NOT_POWERED",
+  "note": "0 registration-invalid frames encountered across all 140 sampled candidates (consistent with every prior real-GT experiment in this lineage) -- the H5-representation-UNAVAILABLE-on-invalid-registration gate was never exercised."
+}

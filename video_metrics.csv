@@ -1,0 +1,5 @@
+video_id,n,n_fod,n_env,M0_auc,M1_auc
+NORMAL_VIDEO,14,0,14,nan,nan
+OBJECT_VIDEO_1,10,10,0,nan,nan
+OBJECT_VIDEO_2,26,26,0,nan,nan
+OBJECT_VIDEO_3,2,1,1,1.0,1.0

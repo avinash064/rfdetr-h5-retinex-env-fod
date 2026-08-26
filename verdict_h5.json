@@ -1,0 +1,26 @@
+{
+  "overall_verdict_by_literal_criteria": "H5_ENERGY_DECOMPOSITION_SUPPORTED",
+  "confound_adjusted_verdict": "H5_ENERGY_DECOMPOSITION_UNRESOLVED_DUE_TO_SOURCE_CONFOUND",
+  "headline": "The statistics literally satisfy spec section 39's stated bar for H5_ENERGY_DECOMPOSITION_SUPPORTED (L1 beats L0, survives energy+area matching with grouped significance). But a trivial video-identity-only rule gets 98.1% accuracy on this exact sample -- the result cannot currently be distinguished from a camera/sensor-source classifier. This experiment reports BOTH verdicts rather than picking one, exactly the discipline this project has applied to every prior striking result.",
+  "primary_endpoint_H5_A": {
+    "point_estimate_delta_auc": 0.2811, "ci_95_low": 0.1099, "ci_95_high": 0.4641, "bootstrap_p_value": 0.0,
+    "survives_energy_matching": true, "survives_energy_area_matching": true
+  },
+  "source_confound": {
+    "trivial_video_rule_accuracy": 0.981,
+    "n_environment_from_normal_video": "14/15", "n_foreign_object_from_object_videos": "36/37",
+    "within_video_contrast_available": false,
+    "conclusion": "SEVERE_SOURCE_CONFOUND -- see h5_source_confound_audit.csv"
+  },
+  "other_findings": {
+    "H5_B_organization_hypothesis": "NOT_SUPPORTED -- localization/organization features (Q_L/Q_R/Q_G/Q_C, scale entropy, Z_RET_COV) add no value beyond energy composition alone (delta=-0.023, p=0.47)",
+    "H5_C_locality_hypothesis": "NOT_POWERED -- N_min=75 exceeds the entire 52-candidate primary population; local models are provably identical to global",
+    "H5_G_matched_cause_test": "SUPPORTED -- P[d_F>0]=0.962 on 26 energy+area-matched pairs",
+    "H5_J_dual_evidence": "PARTIALLY_SUPPORTED -- states are produced non-degenerately but precision is weak (21-52%) on the harder, SKIP-dominated full 140-candidate population, much weaker than the clean binary primary test",
+    "H5_K_evidence_independence": "SUPPORTED by construction -- E_F is never 1-E_E, verified via 37 genuine ENV_FOD_CONFLICT states"
+  },
+  "sample_size": {"primary_population": 52, "n_environment": 15, "n_foreign_object_merged": 37,
+    "note": "FOREIGN_OBJECT_merged = original FOREIGN_OBJECT (9) + MATERIAL_CHANGE (28), per explicit user instruction: 'all material change is foreign object'"},
+  "required_next_step": "A second, source-BALANCED annotation pass (ENVIRONMENT examples specifically from OBJECT_VIDEO_1/2/3, and FOREIGN_OBJECT/MATERIAL_CHANGE examples specifically from NORMAL_VIDEO) is required before H5-A can be trusted as a genuine physical-cause finding rather than a camera-source artifact. Per spec section 41's own discipline (never loosen GT rules to force a result), this is reported as an open, unresolved confound, not glossed over.",
+  "stop_condition": "Per spec section 36, this experiment does not automatically extend to Hamilton/quaternion/SPD-manifold/new-kernel/learned representations -- the next real task is resolving the source confound with better-balanced data, not a new representation."
+}

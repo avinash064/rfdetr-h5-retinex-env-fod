@@ -1,0 +1,2 @@
+population_control,status,reason
+energy_area_regime_matched,NOT_POWERED_FOR_REGIME_MATCHED,no regime context computed for these 140 candidates; locality is already analytically NOT_POWERED (N_min=75 > 52 total events) -- energy+area is primary per spec section 22's own instruction

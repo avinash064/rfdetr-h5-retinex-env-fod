@@ -1,0 +1,2 @@
+status,reason
+NOT_POWERED,"no regime context computed for these 140 candidates -- locality is already analytically NOT_POWERED (N_min=75 > 52 total primary events), see build_h5_models.py"

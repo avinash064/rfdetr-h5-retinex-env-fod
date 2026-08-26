@@ -1,0 +1,4 @@
+level,delta_local,status,reason
+M0,0.0,NOT_POWERED,"N_min=75 unique TRAIN events required per regime, but only 52 total events exist in the primary population -- no regime can ever be powered; L_j == G_j by construction"
+M1,0.0,NOT_POWERED,"N_min=75 unique TRAIN events required per regime, but only 52 total events exist in the primary population -- no regime can ever be powered; L_j == G_j by construction"
+M2,0.0,NOT_POWERED,"N_min=75 unique TRAIN events required per regime, but only 52 total events exist in the primary population -- no regime can ever be powered; L_j == G_j by construction"
