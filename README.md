@@ -31,6 +31,8 @@ candidates get sampled for annotation, never to assign a label.
 
 ## 2. Architecture
 
+![H5 architecture: regime-conditioned residual energy decomposition, from frozen upstream pipeline to dual evidence decisions](docs/architecture_diagram.png)
+
 ### 2.1 Retinex decomposition
 
 Classical Multi-Scale Retinex (MSR), reusing the codebase's own already-frozen, tested
